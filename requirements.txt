@@ -3,4 +3,3 @@ pandas==3.1.2
 matplotlib==3.10.8
 pytest==9.2.0
 ipykernel==7.4.0
-scipy==1.18.1

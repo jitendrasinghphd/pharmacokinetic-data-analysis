@@ -1,16 +1,18 @@
+import pytest
 from analysis import *
 
-
-def test_midpoint():
-    assert np.isclose(curve(-1, 0, 100, -1, 1), 50)
-
-
-def test_bracketing():
-    d = simulate()
-    assert np.isnan(estimate(d[d.compound == "C"]))
-    assert 0.12 < estimate(d[d.compound == "A"]) < 0.5
+x = pd.read_csv("data.csv")
+r = pd.read_csv("results.csv")
 
 
-def test_well_duplication():
-    d = simulate().query('compound=="B"')
-    assert np.isclose(estimate(d), estimate(pd.concat([d, d])))
+def test_0():
+    assert exposure([0, 1, 2], [0, 2, 0]) == 2
+
+
+def test_1():
+    with pytest.raises(ValueError):
+        exposure([1, 1], [2, 3])
+
+
+def test_2():
+    assert (r.early_auc < r.auc).all() and len(r) == 6

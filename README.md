@@ -1,24 +1,28 @@
-# Drug discovery analytics
+# Indomethacin pharmacokinetics
 
-**Which synthetic response curves support an IC50 estimate?**
+**How much exposure occurs by hour two?**
 
-Compound A reached its fitted midpoint at **0.25 µM** and B at **2.14 µM**. C never crossed 50% residual activity in the observed range. Flag C for review instead of assigning an extrapolated potency.
+Across six subjects, the first 1.75 hours of observation accounted for **55–67%** of measured exposure. The subject with the highest observed concentration did not have the largest area under the curve.
 
-![Which synthetic response curves support an IC50 estimate? Synthetic demonstration.](figure.png)
+![How much exposure occurs by hour two?](figure.png)
 
-## Approach
+[Notebook](walkthrough.ipynb) · [Analysis](analysis.py) · [Tests](test_analysis.py) · [Input](data.csv) · [Results](results.csv)
 
-Average three technical wells at each dose within each plate. Fit a bounded four-parameter logistic curve on log concentration and resample six independent plate estimates 3,000 times. Report the median relative IC50 and percentile interval only when every plate brackets 50% activity.
+## Study Data
 
-[Executed notebook](walkthrough.ipynb) · [Analysis code](analysis.py) · [Tests](test_analysis.py) · [Input](data.csv) · [Output](results.csv)
+[R datasets / Indometh](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/Indometh.html) via [Rdatasets](https://github.com/vincentarelbundock/Rdatasets/blob/master/csv/datasets/Indometh.csv). The rownames column is the export index. Six subjects with 11 measurements each. Time in hours and plasma concentration in µg/mL.
 
-## Data and assumptions
+## Method
 
-Seed 513. One row per compound, plate, concentration and well replicate. dose_uM is positive and activity_pct is residual activity with additive noise. Plate offsets are shared across concentrations. Results are in µM. Blank estimates indicate unresolved curves.
+Sort each profile by time. Integrate concentration using linear trapezoids between 0.25 and 8 hours and again through hour two. Divide each early integral by the corresponding observed total.
 
-## Reproduce the example
+## Interpretation
 
-Use Python 3.12 in a virtual environment. Run these commands from the repository root. The script regenerates the example from its source and overwrites the two CSV files and chart.
+The initial peak may precede the first sample. This analysis estimates neither total exposure to infinity nor clearance.
+
+## Reproduce the analysis
+
+Use Python 3.12 in a virtual environment from the repository root. The included data are sufficient to regenerate results.csv and figure.png.
 
 ```bash
 python -m pip install -r requirements.txt
@@ -26,12 +30,8 @@ python analysis.py
 python -m pytest -q test_analysis.py
 ```
 
-The notebook uses the same functions. Open it with a Jupyter client using that environment. Small numerical differences can occur across platforms.
-
-## Interpretation limits
-
-The bracket check assumes normalized controls. The fitted midpoint lies halfway between model asymptotes. Six plates give coarse bootstrap intervals, and the gate does not diagnose every poor fit.
+The executed notebook uses the same analysis. Small numerical differences can occur across platforms.
 
 ---
 
-[Jitendra Singh, PhD, MBA](https://github.com/jitendrasinghphd) · AI-assisted portfolio example using synthetic data. No employer, patient or proprietary records.
+[Jitendra Singh, PhD, MBA](https://github.com/jitendrasinghphd) · AI-assisted portfolio analysis of published material.
