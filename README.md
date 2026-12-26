@@ -34,4 +34,4 @@ The executed notebook uses the same analysis. Small numerical differences can oc
 
 ---
 
-[Jitendra Singh, PhD, MBA](https://github.com/jitendrasinghphd) · Portfolio analysis of published material.
+[Jitendra Singh, PhD, MBA](https://github.com/jitendrasinghphd) · Analysis of the public Indometh dataset.
